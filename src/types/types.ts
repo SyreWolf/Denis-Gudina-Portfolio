@@ -4,17 +4,29 @@ export type MetaProps = {
 }
 
 export type Section = {
-  id: string
   title: string
-  icon: any
+  id: string
+  intro?: string
+  class?: string
   component: any
   props?: any
+}
+
+export type TextItem = {
+  name: string
+  description: string
+}
+
+export type WorkCase = {
+  name: string
+  sector: string
+  description: string
 }
 
 export type TimelineItem = {
   title: string
   place: string
-  description: string
+  description?: string
   date: string
 }
 
@@ -63,7 +75,6 @@ export type Card = {
 
 export type TechTag = {
   name: string
-  class: string
   icon: any
 }
 

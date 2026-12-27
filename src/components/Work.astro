@@ -1,0 +1,16 @@
+---
+import { workCases } from "@/utils/Data.astro"
+import { t } from "i18next"
+---
+
+<ul class="border-b border-stone-200 dark:border-white/15">
+  {workCases.map(({ name, sector, description }) => (
+    <li class="grid gap-x-14 gap-y-3 border-t border-stone-200 py-7 dark:border-white/15 md:grid-cols-[1fr_1.7fr]">
+      <div>
+        <h3 class="text-balance text-xl font-semibold lg:text-2xl">{t(name)}</h3>
+        <p class="mt-1 text-coffee dark:text-sand">{t(sector)}</p>
+      </div>
+      <p class="max-w-2xl text-stone-600 dark:text-stone-300 lg:text-lg">{t(description)}</p>
+    </li>
+  ))}
+</ul>

@@ -2,26 +2,17 @@
 import type { TimelineItem } from "@/types/types"
 import { t } from "i18next"
 
-type Props = TimelineItem
+type Props = TimelineItem & { titleFirst?: boolean }
 
-const { title, place, description, date } = Astro.props
+const { title, place, description, date, titleFirst = false } = Astro.props
+const [heading, subheading] = titleFirst ? [title, place] : [place, title]
 ---
 
-<div
-  class="relative mx-12 pb-12 grid before:absolute before:left-[-35px] before:block before:h-full before:border-l-2 before:border-black/20 dark:before:border-white/15 before:content-[''] md:grid-cols-5 md:gap-10 md:space-x-4]"
->
-  <div class="relative pb-12 md:col-span-2">
-    <div class="sticky top-0">
-      <span class="text-teal-500 dark:text-teal-300 -left-[42px] absolute rounded-full text-5xl"
-        >&bull;</span
-      >
-
-      <h3 class="text-xl font-bold text-teal-500 dark:text-teal-300">{t(title)}</h3>
-      <h4 class="font-semibold text-xl text-gray-600 dark:text-white">{t(place)}</h4>
-      <time class="p-0 m-0 text-sm text-gray-600/80 dark:text-white/80">{t(date)}</time>
-    </div>
+<div class="grid gap-x-10 gap-y-2 py-7 md:grid-cols-[9rem_1fr] lg:grid-cols-[11rem_1fr_1.6fr]">
+  <time class="text-stone-600 dark:text-stone-400">{t(date)}</time>
+  <div>
+    <h3 class="text-balance text-xl font-semibold">{t(heading)}</h3>
+    <p class="text-pretty text-coffee dark:text-sand">{t(subheading)}</p>
   </div>
-  <div class="relative flex flex-col gap-2 pb-4 text-gray-600 dark:text-gray-300 md:col-span-3">
-    {t(description)}
-  </div>
+  {description && <p class="text-stone-600 dark:text-stone-300 md:col-start-2 lg:col-start-3">{t(description)}</p>}
 </div>

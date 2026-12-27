@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Denis Gudina's Portfolio - Software Engineer with 5 years of experience",
-    "description": "Contact Denis Gudina to create your web application. Software Engineer.",
-    "name": "Denis Gudina"
+    "title": "Denis Gudiña | Software Engineer, AI Engineer and AI Champion",
+    "description": "I design AI systems and custom software and take them to production, from requirements with the business to follow-up. More than 6 years of experience. Madrid.",
+    "name": "Denis Gudiña"
   },
   "theme": {
     "select": "Choose the theme",
@@ -13,12 +13,11 @@
     }
   },
   "hero": {
-    "badge_text": "In a project currently",
-    "header": "Hi, I'm Denis Gudina",
-    "experience": " - 5 years of experience.",
-    "role": "Software Engineer",
-    "location": "Madrid, Spain. ",
-    "description": "Specialized in web application development and design systems for digital products."
+    "header": "Hi, I’m Denis Gudiña",
+    "experience": "More than 6 years working across banking, insurance, energy, logistics, travel, education and culture, with the same method in all of them.",
+    "role": "Software Engineer, AI Engineer and AI Champion",
+    "location": "Madrid, Spain.",
+    "description": "I design AI systems and custom software and take them to production. I cover the whole journey: requirements with the business, architecture, development, deployment and follow-up."
   },
   "socials": {
     "linked_in": {
@@ -26,14 +25,19 @@
       "url": "https://linkedin.com/in/denisgudina/en"
     },
     "contact_me": {
-      "label": "Contact Me",
+      "label": "Contact me",
       "url": "mailto:denisgn99@gmail.com"
+    },
+    "cv": {
+      "label": "Download CV",
+      "url": "/cv/CV-Denis-Gudina-EN.pdf"
     }
   },
   "about_me": {
-    "line1": "<p>My name is Denis. I started in programming as a Game Designer and Developer, but I soon discovered my passion for web applications. Since more than 5 years ago, <strong>I design and develop fluid, scalable and sustainable web applications.</strong></p>",
-    "line2": "<p>As a technology professional, I am delving into the intersection between design and development. I am attracted to <strong>applications with a well-structured design</strong>, as well as projects related to <strong>generative AI</strong>.</p>",
-    "line3": "<p>Passionate about fitness, martial arts, music, playing the guitar, video games, philosophy, science fiction, fantasy, current affairs and hiking.</p>"
+    "line1": "<p>My name is Denis. I started in programming as a game designer and developer, where nobody reads the manual: if the experience doesn’t hook players, they leave. That’s been my standard for more than 6 years.</p>",
+    "line2": "<p>What interests me most is where <strong>design and engineering</strong> meet: making a system that’s complex on the inside simple for the person using it.</p>",
+    "line3": "<p>Passionate about fitness, martial arts, music, playing the guitar, video games, philosophy, science fiction, fantasy, current affairs and hiking.</p>",
+    "line4": "<p>I speak Spanish, English (C2), French (B2) and Galician (B2).</p>"
   },
   "nav": {
     "home": "Home",
@@ -41,7 +45,11 @@
     "education": "Education",
     "projects": "Projects",
     "about_me": "About me",
-    "contact": "Contact"
+    "contact": "Contact",
+    "menu": "Menu",
+    "work": "Current work",
+    "ai_enablement": "AI Enablement",
+    "stack": "Technologies"
   },
   "tech": {
     "next": "Next.js",
@@ -49,8 +57,8 @@
     "react": "React",
     "astro": "Astro",
     "styled_components": "Styled Components",
-    "typescript": "Typescript",
-    "javascript": "Javascript",
+    "typescript": "TypeScript",
+    "javascript": "JavaScript",
     "playwright": "Playwright",
     "php": "PHP",
     "docker": "Docker",
@@ -61,86 +69,172 @@
     "mysql": "MySQL",
     "laravel": "Laravel",
     "aws": "AWS",
-    "gcp": "GCP",
+    "gcp": "Google Cloud",
     "vercel": "Vercel",
     "netlify": "Netlify"
   },
   "experience": {
     "innocv": {
-      "date": "oct. 2024 - act",
-      "title": "Software Engineer",
-      "place": "INNOCV",
-      "description": "At INNOCV I develop and maintain several applications, focused on an intensive use of data that require an understandable and orderly visualization. My main role is to provide interface solutions to clients, so they can work in a coherent and coordinated way across all applications. I worked with React, Zustand, Storybook, Ant Design, AgGrid, AgCharts, Azure DevOps."
+      "date": "Oct 2024 - present",
+      "title": "Software Engineer | AI Engineer | AI Champion",
+      "place": "INNOCV Solutions",
+      "description": "I run projects end to end for large companies, from requirements with the client to deployment and follow-up: AI systems and data-intensive platforms. TypeScript, React, Next.js, Python, Azure and Copilot Studio."
     },
     "mogu": {
-      "date": "dec. 2022 - jun. 2024",
+      "date": "Dec 2022 - Jun 2024",
       "title": "Software Engineer",
       "place": "MOGU",
-      "description": "At MOGU I maintained and evolved the platform to reach more than 200 paying travel agencies and more than 100k users. I focused on accompanying the business layer to take requirements and thus guide the design and development of the web application. I worked with React, Typescript, PHP, Laravel, MySQL, Figma, Redux, Amplitude, Playwright."
+      "description": "I evolved a travel platform with more than 200 agencies and 100,000 users. I worked with the business side on requirements to guide design and development, both front end and back end. React, TypeScript, PHP, Laravel and MySQL."
     },
     "nebula": {
-      "date": "sept. 2021 - apr. 2022",
-      "title": "Software Engineer | Brand Designer",
+      "date": "Sep 2021 - Apr 2022",
+      "title": "Software Engineer | Co-founder",
       "place": "Nebula Space Market",
-      "description": "As co-founder and software engineer, I was able to delve into e-commerce development with dApps integrations."
+      "description": "I co-founded an e-commerce platform with decentralized apps (dApps) built in. I developed the product and created the brand."
     },
     "supportfactory": {
-      "date": "jul. 2020 - mar. 2022",
-      "title": "Software Engineer",
+      "date": "Jul 2020 - Mar 2022",
+      "title": "Software Engineer | Brand Designer",
       "place": "SupportFactory.net",
-      "description": "At SupportFactory I was involved in the management, design, maintenance and development of the web applications of several projects, improving their quality through simple and scalable solutions. I also had the role of creating the brand image of some projects. I worked with React, Typescript, PHP, MySQL, CSS, Figma, Photoshop, Illustrator."
+      "description": "Management, design and development of digital products for education, travel and culture. I created a component-based interface builder that cut development time by 70% compared with an equivalent app. React, TypeScript, PHP and Docker."
     },
     "bawy": {
-      "date": "jan. 2020 - nov. 2020",
+      "date": "Jan 2020 - Nov 2020",
       "title": "Software Engineer | Brand Designer",
       "place": "BawyDesign",
-      "description": "My main role was to assist in the creation of the brand design and e-commerce for the brand."
+      "description": "Brand identity design and development of the online store."
     }
   },
   "education": {
     "urjc": {
-      "date": "sep. 2016 - jul. 2020",
-      "title": "Degree in Video Game Design and Development, Game Designer",
-      "place": "Rey Juan Carlos University",
-      "description": "As a lover of video games, design and technology, this was the career of choice. With a varied curriculum, I was able to learn about a wide range of disciplines, from programming, to design, to team management, to mathematics and physics."
+      "date": "2016 - 2021",
+      "title": "Bachelor’s Degree in Video Game Design and Development",
+      "place": "Universidad Rey Juan Carlos",
+      "description": "Programming, design, mathematics, physics and team management in a single degree."
+    },
+    "courses": {
+      "date": "2025 - present",
+      "title": "Continuing education",
+      "place": "Microsoft, Anthropic and Udemy",
+      "description": "In progress: Microsoft AI-103, on AI apps and agents on Azure, and Anthropic’s Claude API and MCP. Completed: Docker and Kubernetes, Azure DevOps CI/CD, SOLID and Clean Code, and JavaScript testing."
     }
   },
   "projects": {
     "actions": {
       "code": "Code",
-      "preview": "Preview"
+      "preview": "Link"
     },
     "mogu": {
       "title": "MOGU",
-      "description": "My latest professional project. An ambitious SaaS for managing travel agencies, wholesalers and travelers. From the creation of the proposal, to its contracting, sale and enjoyment by travelers at destination."
+      "description": "SaaS for travel agencies, wholesalers and travelers. It covers everything from creating the proposal to the trip itself: booking and payment, digitally signed contracts, itineraries, a marketplace between agencies and its own design system."
     },
     "wthr_now": {
       "title": "wthr_now.",
-      "description": "A proof of concept of several component libraries and the OpenWeatherMap open API, all tied together with a simple but stylish UI."
+      "description": "Weather app built on the OpenWeatherMap API. A prototype to compare component libraries."
     },
     "devlink": {
       "title": "devLink",
-      "description": "Proof of concept to test different types of animations, Drag & Drop libraries to make complex interaction flows and data filtering, with a nod to Trello."
+      "description": "Task board with a nod to Trello. A prototype to explore animations, drag and drop in complex flows and data filtering."
     },
     "my_portfolio": {
-      "title": "Denis Gudina - My portfolio",
-      "description": "Creation of a portfolio through Astro. Reusable and easily modifiable components in a centralized way."
+      "title": "My portfolio",
+      "description": "Built with Astro and Tailwind, in two languages, with reusable components and centralized content."
     },
     "supportfactory_net": {
       "title": "SupportFactory.net",
       "description": "This development was for the main SupportFactory website. New sections such as the gallery or the blog were added, as well as modifying and modernizing the existing ones."
     },
     "vertice": {
-      "title": "Vertice",
-      "description": "Multiplatform for the comprehensive management, recruitment, consultation and consumption of professional courses, oriented to oppositions. Developed for Vertice Elearning, its 8 platforms were unified into a single large platform with multiroles and operations modules."
+      "title": "Vértice",
+      "description": "E-learning platform for Spanish civil service exams. It merged Vértice’s eight platforms into one: course management, sales and study, with different access for each type of user."
     },
     "join_the_artist": {
-      "title": "Join The Artist",
-      "description": "Hub of artists for sponsorship and sales of various cultural events and activities. Currently deactivated. Screenshots of the interface are available on the SupportFactory website, inside the gallery."
+      "title": "Join the Artist",
+      "description": "Hub of artists for sponsorship and sales of various cultural events and activities. Currently deactivated."
     },
     "yes&mar": {
       "title": "Yes&Mar",
-      "description": "Platform for a Caribbean travel agency. Created from scratch, it offered the complete flow of travel proposal presentation and sales. Currently deactivated. On the SupportFactory website you can still see screenshots of the interface, inside the gallery."
+      "description": "Platform for a Caribbean travel agency. Created from scratch, it offered the complete flow, from presenting the travel proposal to the sale. Currently deactivated."
+    },
+    "personal": "Personal projects"
+  },
+  "work": {
+    "intro": "A sample of what I’m working on right now at INNOCV. In banking, more than 30 people have each regained two to three hours a day. Clients aren’t named, for confidentiality.",
+    "tenders": {
+      "name": "Public tenders, from search to bid",
+      "sector": "Corporate banking",
+      "description": "The team checked several websites several times a day and raced the clock to enter. Today the system finds each tender instantly and automates the bid as well."
+    },
+    "markets": {
+      "name": "Market monitoring",
+      "sector": "Private and investment banking",
+      "description": "Every source and every market had to be checked several times a day to know what had changed. Now changes are detected automatically."
+    },
+    "policies": {
+      "name": "Policy analysis",
+      "sector": "Insurance",
+      "description": "Checking every policy by hand to improve the client’s proposal took half a working day. An agent now does it, and that time goes into selling."
+    },
+    "supply_chain": {
+      "name": "Supply chain management",
+      "sector": "Logistics, R&D in production",
+      "description": "Following every trace meant working through complex applications. Today the whole chain is managed from a chat with visual components, and people still make the critical decisions."
+    },
+    "meta_agents": {
+      "name": "Meta-agents",
+      "sector": "Banking",
+      "description": "People without a technical background build their own agents, with company security and standards already built in."
+    },
+    "energy": {
+      "name": "Pricing and operations",
+      "sector": "Energy and oil & gas",
+      "description": "Stochastic pricing, power and gas, chemicals, asphalt and lubricants, logistics and route control, across Spain and Portugal, islands included."
+    }
+  },
+  "ai_enablement": {
+    "line1": "<p>At INNOCV we went from 15% adoption to more than 90% daily use. As an AI Champion, I design and roll out complete AI ecosystems, in my own company and in clients’ companies: tools, processes, agents and the way each team adopts them.</p>",
+    "line2": "<p>I’m also the go-to person for AI at an insurer: I’m creating its internal ecosystem, developing components for its conversational apps and optimizing the performance of its applications.</p>",
+    "decide": {
+      "name": "Decide",
+      "item1": "Use cases",
+      "item2": "Models and providers",
+      "item3": "Data governance"
+    },
+    "build": {
+      "name": "Build",
+      "item1": "Agents and skills",
+      "item2": "MCP and RAG",
+      "item3": "Persistent memory"
+    },
+    "check": {
+      "name": "Check",
+      "item1": "Evaluation",
+      "item2": "Observability",
+      "item3": "Cost control"
+    },
+    "adopt": {
+      "name": "Adopt",
+      "item1": "Training",
+      "item2": "Follow-up",
+      "item3": "Consulting"
+    }
+  },
+  "stack": {
+    "ai": {
+      "name": "AI",
+      "items": "AI agents, multi-agent systems, LLMs, generative AI, RAG, MCP, agent evaluation, observability, Claude, Claude Code, OpenAI, Codex, Azure OpenAI, Cursor, GitHub Copilot, Copilot Studio, OpenCode, OpenRouter"
+    },
+    "software": {
+      "name": "Software",
+      "items": "TypeScript, React, Next.js, Angular, Node.js, Express, Java, Python, PHP, Laravel, PostgreSQL, MySQL, Redux, Zustand, Playwright, Jest, software architecture"
+    },
+    "design": {
+      "name": "Design and interface",
+      "items": "Figma, design systems, Storybook, Tailwind CSS, SCSS, usability, accessibility, Amplitude"
+    },
+    "cloud": {
+      "name": "Cloud and automation",
+      "items": "Azure Functions, Azure DevOps, CI/CD, Docker, AWS, Google Cloud, Power Automate, Dataverse"
     }
   }
 }

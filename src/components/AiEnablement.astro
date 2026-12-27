@@ -1,0 +1,20 @@
+---
+import { aiEnablementLines, aiEnablementStages } from "@/utils/Data.astro"
+import { t } from "i18next"
+---
+
+<div class="grid gap-x-14 gap-y-4 text-lg md:grid-cols-2">
+  {aiEnablementLines.map((line) => <Fragment set:html={t(line)} />)}
+</div>
+<div class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+  {aiEnablementStages.map(({ name, items }) => (
+    <div>
+      <h3 class="border-b-2 border-coffee-dark pb-3 text-xl font-semibold dark:border-sand">{t(name)}</h3>
+      <ul>
+        {items.map((item) => (
+          <li class="border-b border-coffee-dark/25 py-3 dark:border-white/15">{t(item)}</li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>
