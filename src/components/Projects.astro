@@ -1,54 +1,20 @@
 ---
-import { techProjects } from "@/utils/Data.astro"
+import { personalProjects, showPersonalProjects, techProjects } from "@/utils/Data.astro"
 import { t } from "i18next"
-import LinkButton from "./LinkButton.astro"
-import GitHub from "./icons/GitHub.astro"
-import Link from "./icons/Link.astro"
+import ProjectCard from "./ProjectCard.astro"
+
+const [featured, ...projects] = techProjects
 ---
 
-<div class="flex flex-col gap-y-16">
-  {techProjects.map(({ image, title, description, tags, link, github }) => (
-    <article class="flex flex-col space-x-0 space-y-8 group md:flex-row md:space-x-8 md:space-y-0">
-      <div class="w-full md:w-1/2">
-        <div class="relative flex flex-col items-center col-span-6 row-span-5 gap-8 md:transition md:duration-500 md:ease-in-out md:transform shadow-xl overflow-clip rounded-xl sm:rounded-xl md:group-hover:-translate-y-1 md:group-hover:shadow-2xl lg:border lg:border-gray-800 lg:hover:border-gray-700 lg:hover:bg-gray-800/50">
-          <img alt={title} class="object-cover object-top w-full h-56 transition duration-500 sm:h-full md:scale-110 md:group-hover:scale-105" decoding="async" loading="lazy" src={image} />
-        </div>
-      </div>
-      <div class="w-full md:w-1/2 md:max-w-lg">
-        <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100">
-          {t(title)}
-        </h3>
-        <div class="flex flex-wrap mt-2">
-          <ul class="flex flex-row flex-wrap mb-2 gap-2">
-            {(tags || []).map((tag) => (
-              <li>
-                <span class={`flex gap-x-2 rounded-full text-xs ${tag.class} py-1 px-2 `}>
-                  <tag.icon class="size-4" />
-                  {t(tag.name)}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <div class="mt-2 text-gray-700 dark:text-gray-400">{t(description)}</div>
-          <footer class="flex items-end justify-start mt-4 gap-x-4">
-            {github && (
-              <LinkButton href={github}>
-                <GitHub class="size-6" />
-                {t('projects.actions.code')}
-              </LinkButton>
-            )}
-            {link && (
-              <LinkButton href={link}>
-                <Link class="size-4" />
-                {t('projects.actions.preview')}
-              </LinkButton>
-            )}
-          </footer>
-        </div>
-      </div>
-    </article>
-  ))}
+<ProjectCard {...featured} featured />
+<div class="mt-16 grid gap-x-10 gap-y-14 md:grid-cols-2">
+  {projects.map((project) => <ProjectCard {...project} />)}
 </div>
-
-
-
+{showPersonalProjects && (
+  <>
+    <h3 class="mb-8 mt-20 border-t border-stone-200 pt-8 text-2xl font-semibold dark:border-white/15">{t('projects.personal')}</h3>
+    <div class="grid gap-x-8 gap-y-14 md:grid-cols-3">
+      {personalProjects.map((project) => <ProjectCard {...project} />)}
+    </div>
+  </>
+)}

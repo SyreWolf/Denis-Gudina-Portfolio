@@ -9,7 +9,9 @@ const { class: className = '', id } = Astro.props
 <section
   id={id}
   data-section={id}
-  class={`section ${className} scroll-m-20 w-full mx-auto container lg:max-w-4xl md:max-w-2xl`}
+  class={`section scroll-mt-16 px-5 md:px-10 ${className}`}
 >
-  <slot />
+  <div class="mx-auto w-full max-w-6xl">
+    <slot />
+  </div>
 </section>

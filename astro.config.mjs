@@ -1,10 +1,15 @@
-import tailwind from "@astrojs/tailwind";
-import astroI18next from "astro-i18next";
-import robotsTxt from "astro-robots-txt";
-import { defineConfig } from 'astro/config';
+import sitemap from "@astrojs/sitemap";
+import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [astroI18next(), tailwind(), robotsTxt()],
-  site: 'https://denis-gudina.netlify.app/'
+  site: "https://denis-gudina.netlify.app/",
+  integrations: [
+    sitemap({
+      i18n: { defaultLocale: "es", locales: { es: "es", en: "en" } },
+    }),
+  ],
+  // Sin código en línea: lo exige la política de seguridad de netlify.toml
+  build: { inlineStylesheets: "never" },
+  vite: { build: { assetsInlineLimit: 0 } },
 });

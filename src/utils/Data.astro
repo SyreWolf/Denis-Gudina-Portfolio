@@ -1,12 +1,14 @@
 ---
 import AboutMe from "@/components/AboutMe.astro";
+import AiEnablement from "@/components/AiEnablement.astro";
 import Projects from "@/components/Projects.astro";
+import TechStack from "@/components/TechStack.astro";
 import Timeline from "@/components/Timeline.astro";
+import Work from "@/components/Work.astro";
 import AstroIcon from "@/components/icons/AstroIcon.astro";
 import Aws from "@/components/icons/Aws.astro";
-import Briefcase from "@/components/icons/Briefcase.astro";
-import Code from "@/components/icons/Code.astro";
 import Css from "@/components/icons/Css.astro";
+import Download from "@/components/icons/Download.astro";
 import Docker from "@/components/icons/Docker.astro";
 import Figma from "@/components/icons/Figma.astro";
 import Gcp from "@/components/icons/Gcp.astro";
@@ -19,53 +21,61 @@ import Netlify from "@/components/icons/Netlify.astro";
 import NextJS from "@/components/icons/NextJS.astro";
 import Php from "@/components/icons/Php.astro";
 import Playwright from "@/components/icons/Playwright.astro";
-import ProfileCheck from "@/components/icons/ProfileCheck.astro";
 import React from "@/components/icons/React.astro";
 import Redux from "@/components/icons/Redux.astro";
-import School from "@/components/icons/School.astro";
 import Scss from "@/components/icons/Scss.astro";
 import StyledComponents from "@/components/icons/StyledComponents.astro";
 import Tailwind from "@/components/icons/Tailwind.astro";
 import Typescript from "@/components/icons/Typescript.astro";
 import Vercel from "@/components/icons/Vercel.astro";
-import type { NavItem, Section, Social, TechProject, TechTag, TimelineItem } from "@/types/types";
+import type { NavItem, Section, Social, TechProject, TechTag, TextItem, TimelineItem, WorkCase } from "@/types/types";
 
 export const themes = ['theme.options.light', 'theme.options.dark', 'theme.options.system']
 export const profileImage = '/denis-gudina.webp'
 
 export const navItems: NavItem[] = [
   {
-    title: 'nav.home',
-    label: 'home',
-    url: '/#home',
+    title: 'nav.work',
+    label: 'work',
+    url: '#work',
   },
   {
-    title: 'nav.experience',
-    label: 'experience',
-    url: '/#experience',
-  },
-  {
-    title: 'nav.education',
-    label: 'education',
-    url: '/#education',
+    title: 'nav.ai_enablement',
+    label: 'ai-enablement',
+    url: '#ai-enablement',
   },
   {
     title: 'nav.projects',
     label: 'projects',
-    url: '/#projects',
+    url: '#projects',
+  },
+  {
+    title: 'nav.experience',
+    label: 'experience',
+    url: '#experience',
+  },
+  {
+    title: 'nav.education',
+    label: 'education',
+    url: '#education',
   },
   {
     title: 'nav.about_me',
     label: 'about-me',
-    url: '/#about-me',
+    url: '#about-me',
   },
   {
     title: 'nav.contact',
     label: 'contact',
-    url: 'socials.contact_me.url',
+    url: '#contact',
   },
 ]
 
+export const workCases: WorkCase[] = ['tenders', 'markets', 'policies', 'supply_chain', 'meta_agents', 'energy'].map((key) => ({
+  name: `work.${key}.name`,
+  sector: `work.${key}.sector`,
+  description: `work.${key}.description`,
+}))
 
 export const experienceTimeline: TimelineItem[] = [
   {
@@ -100,43 +110,74 @@ export const experienceTimeline: TimelineItem[] = [
   },
 ]
 
-export const educationTimeline: TimelineItem[] = [
-  {
-    date: 'education.urjc.date',
-    title: 'education.urjc.title',
-    place: 'education.urjc.place',
-    description: 'education.urjc.description'
-  }
-]
+export const educationTimeline: TimelineItem[] = ['urjc', 'courses'].map((key) => ({
+  date: `education.${key}.date`,
+  title: `education.${key}.title`,
+  place: `education.${key}.place`,
+  description: `education.${key}.description`,
+}))
+
+export const aiEnablementLines: string[] = ['ai_enablement.line1', 'ai_enablement.line2']
+
+export const aiEnablementStages: { name: string, items: string[] }[] = ['decide', 'build', 'check', 'adopt'].map((stage) => ({
+  name: `ai_enablement.${stage}.name`,
+  items: [1, 2, 3].map((item) => `ai_enablement.${stage}.item${item}`),
+}))
+
+export const aboutMeLines: string[] = ['about_me.line1', 'about_me.line2', 'about_me.line3', 'about_me.line4']
 
 export const pageSections: Section[] = [
   {
+    title: 'nav.work',
+    id: 'work',
+    intro: 'work.intro',
+    class: 'pt-32 md:pt-36 pb-20 md:pb-28',
+    component: Work,
+  },
+  {
+    title: 'nav.ai_enablement',
+    id: 'ai-enablement',
+    class: 'pt-20 md:pt-28 pb-20 md:pb-28 bg-sand dark:bg-graphite-light',
+    component: AiEnablement,
+  },
+  {
+    title: 'nav.projects',
+    id: 'projects',
+    class: 'pt-20 md:pt-28 pb-20 md:pb-28',
+    component: Projects,
+  },
+  {
     title: 'nav.experience',
     id: 'experience',
-    icon: Briefcase,
+    class: 'pt-20 md:pt-28 pb-20 md:pb-28 bg-stone-100 dark:bg-graphite-light',
     component: Timeline,
     props: {timeline: experienceTimeline}
   },
   {
     title: 'nav.education',
     id: 'education',
-    icon: School,
+    class: 'pb-20 md:pb-28 bg-stone-100 dark:bg-graphite-light',
     component: Timeline,
-    props: {timeline: educationTimeline}
-  }, 
+    props: {timeline: educationTimeline, titleFirst: true}
+  },
   {
-    title: 'nav.projects',
-    id: 'projects',
-    icon: Code,
-    component: Projects
+    title: 'nav.stack',
+    id: 'stack',
+    class: 'pt-20 md:pt-28 pb-20 md:pb-28',
+    component: TechStack,
   },
   {
     title: 'nav.about_me',
     id: 'about-me',
-    icon: ProfileCheck,
-    component: AboutMe
-  }
+    class: 'pb-20 md:pb-28',
+    component: AboutMe,
+  },
 ]
+
+export const techStack: TextItem[] = ['ai', 'software', 'design', 'cloud'].map((group) => ({
+  name: `stack.${group}.name`,
+  description: `stack.${group}.items`,
+}))
 
 export const socials: Social[] =  [
   {
@@ -148,110 +189,93 @@ export const socials: Social[] =  [
     name: 'socials.contact_me.label',
     link: 'socials.contact_me.url',
     icon: Mail,
-  }
+  },
+  {
+    name: 'socials.cv.label',
+    link: 'socials.cv.url',
+    icon: Download,
+  },
 ]
-
-export const aboutMeSections: string[] = ['about_me.line1', 'about_me.line2', 'about_me.line3']
 
 export const techTags: { [key: string]: TechTag } = {
   next: {
     name: 'tech.next',
-    class: 'bg-[#000000]/60 dark:bg-[#ffffff]/20 text-white',
     icon: NextJS,
   },
   tailwind: {
     name: 'tech.tailwind',
-    class: 'bg-[#38bdf8]/60 dark:bg-[#38bdf8]/20 text-white',
     icon: Tailwind,
   },
   react: {
     name: 'tech.react',
-    class: 'bg-[#01a4c2]/60 dark:bg-[#01a4c2]/20 text-white',
     icon: React,
   },
   astro: {
     name: 'tech.astro',
-    class: 'bg-[#ed5908]/60 dark:bg-[#ed5908]/20 text-white',
     icon: AstroIcon,
   },
   styledComponents: {
     name: 'tech.styled_components',
-    class: 'bg-[#bc7b9c]/60 dark:bg-[#bc7b9c]/20 text-white',
     icon: StyledComponents,
   },
   typescript: {
     name: 'tech.typescript',
-    class: 'bg-[#3078c6]/60 dark:bg-[#3078c6]/20 text-white',
     icon: Typescript,
   },
   javascript: {
     name: 'tech.javascript',
-    class: 'bg-[#efdb50]/60 dark:bg-[#efdb50]/20 text-white',
     icon: Javascript,
   },
   playwright: {
     name: 'tech.playwright',
-    class: 'bg-[#2eaa33]/60 dark:bg-[#2eaa33]/20 text-white',
     icon: Playwright,
   },
   php: {
     name: 'tech.php',
-    class: 'bg-[#000000]/60 dark:bg-[#f0f0f0]/20 text-white',
     icon: Php,
   },
   docker: {
     name: 'tech.docker',
-    class: 'bg-[#008fe2]/60 dark:bg-[#008fe2]/20 text-white',
     icon: Docker,
   },
   css: {
     name: 'tech.css',
-    class: 'bg-[#60bde4]/60 dark:bg-[#60bde4]/20 text-white',
     icon: Css,
   },
   scss: {
     name: 'tech.scss',
-    class: 'bg-[#bd5e93]/60 dark:bg-[#bd5e93]/20 text-white',
     icon: Scss,
   },
   figma: {
     name: 'tech.figma',
-    class: 'bg-[#a259ff]/60 dark:bg-[#a259ff]/20 text-white',
     icon: Figma,
   },
   redux: {
     name: 'tech.redux',
-    class: 'bg-[#6f48b6]/60 dark:bg-[#6f48b6]/20 text-white',
     icon: Redux,
   },
   mysql: {
     name: 'tech.mysql',
-    class: 'bg-[#004563]/60 dark:bg-[#004563]/20 text-white',
     icon: Mysql,
   },
   laravel: {
     name: 'tech.laravel',
-    class: 'bg-[#c42d2d]/60 dark:bg-[#c42d2d]/20 text-white',
     icon: Laravel,
   },
   aws: {
     name: 'tech.aws',
-    class: 'bg-[#d08513]/60 dark:bg-[#d08513]/20 text-white',
     icon: Aws,
   },
   gcp: {
     name: 'tech.gcp',
-    class: 'bg-[#33a853]/60 dark:bg-[#33a853]/20 text-white',
     icon: Gcp,
   },
   vercel: {
     name: 'tech.vercel',
-    class: 'bg-[#000000]/60 dark:bg-[#ffffff]/20 text-white',
     icon: Vercel,
   },
   netlify: {
     name: 'tech.netlify',
-    class: 'bg-[#01a0a5]/60 dark:bg-[#01a0a5]/20 text-white',
     icon: Netlify,
   },
 }
@@ -264,6 +288,39 @@ export const techProjects: TechProject[] = [
     image: '/projects/mogu.webp',
     tags: [techTags.react, techTags.styledComponents, techTags.typescript, techTags.figma, techTags.playwright, techTags.scss, techTags.redux, techTags.mysql, techTags.php, techTags.laravel, techTags.aws, techTags.gcp],
   },
+  {
+    title: 'projects.vertice.title',
+    description: 'projects.vertice.description',
+    link: 'https://vertice.org',
+    image: '/projects/vertice.webp',
+    tags: [techTags.react, techTags.typescript, techTags.figma, techTags.redux, techTags.css, techTags.scss, techTags.php, techTags.docker],
+  },
+  {
+    title: 'projects.yes&mar.title',
+    description: 'projects.yes&mar.description',
+    image: '/projects/yes&mar.webp',
+    tags: [techTags.react, techTags.typescript, techTags.figma, techTags.css, techTags.scss, techTags.php, techTags.docker],
+  },
+  {
+    title: 'projects.join_the_artist.title',
+    description: 'projects.join_the_artist.description',
+    link: 'https://www.supportfactory.net/projects/jointheartist.html',
+    image: '/projects/jointheartist.webp',
+    tags: [techTags.react, techTags.typescript, techTags.figma, techTags.css, techTags.scss, techTags.php, techTags.docker],
+  },
+  {
+    title: 'projects.supportfactory_net.title',
+    description: 'projects.supportfactory_net.description',
+    link: 'https://supportfactory.net',
+    image: '/projects/supportfactory.webp',
+    tags: [techTags.php, techTags.javascript, techTags.figma, techTags.css, techTags.scss, techTags.docker],
+  },
+]
+
+// Cambia a true para volver a mostrar los proyectos personales
+export const showPersonalProjects: boolean = false
+
+export const personalProjects: TechProject[] = [
   {
     title: 'projects.wthr_now.title',
     description: 'projects.wthr_now.description',
@@ -283,37 +340,9 @@ export const techProjects: TechProject[] = [
   {
     title: 'projects.my_portfolio.title',
     description: 'projects.my_portfolio.description',
-    link: '/',
     github: 'https://github.com/SyreWolf/Denis-Gudina-Portfolio',
     image: '/projects/denis-gudina-portfolio.webp',
     tags: [techTags.astro, techTags.typescript, techTags.figma, techTags.tailwind, techTags.css, techTags.netlify],
   },
-  {
-    title: 'projects.supportfactory_net.title',
-    description: 'projects.supportfactory_net.description',
-    link: 'https://supportfactory.net',
-    image: '/projects/supportfactory.webp',
-    tags: [techTags.php, techTags.javascript, techTags.figma, techTags.css, techTags.scss, techTags.docker],
-  },
-  {
-    title: 'projects.vertice.title',
-    description: 'projects.vertice.description',
-    link: 'https://vertice.org',
-    image: '/projects/vertice.webp',
-    tags: [techTags.react, techTags.typescript, techTags.figma, techTags.redux, techTags.css, techTags.scss, techTags.php, techTags.docker],
-  },
-  {
-    title: 'projects.join_the_artist.title',
-    description: 'projects.join_the_artist.description',
-    link: 'https://www.supportfactory.net/projects/jointheartist.html',
-    image: '/projects/jointheartist.webp',
-    tags: [techTags.react, techTags.typescript, techTags.figma, techTags.css, techTags.scss, techTags.php, techTags.docker],
-  },
-  {
-    title: 'projects.yes&mar.title',
-    description: 'projects.yes&mar.description',
-    image: '/projects/yes&mar.webp',
-    tags: [techTags.react, techTags.typescript, techTags.figma, techTags.css, techTags.scss, techTags.php, techTags.docker],
-  }
 ]
 ---

@@ -1,22 +1,25 @@
 ---
+import SocialPill from "@/components/SocialPill.astro"
+import { socials } from "@/utils/Data.astro"
 import { t } from "i18next"
 
 const currentYear = new Date().getFullYear()
 ---
 
-<footer class="opacity-80 px-6 md:p-0 mt-4 md:mt-16 w-full mx-auto container lg:max-w-4xl md:max-w-2xl mb-12 md:mb-24 flex justify-center">
-  <div class="rounded-lg w-full max-w-screen-xl mx-auto md:flex md:items-center md:justify-between py-4">
-    <span class="text-sm sm:text-center text-zinc-800/90 dark:text-zinc-200/90">
-      © {currentYear}
-      <a href={t('socials.linked_in.url')} class="hover:underline">{t('meta.name')}</a>
-    </span>
-    <ul class="flex flex-wrap items-center mt-3 text-sm font-medium dark:text-white/90 sm:mt-0">
-      <li>
-        <a href="/#about-me" class="hover:underline me-4 md:me-6">{t('nav.about_me')}</a>
-      </li>
-      <li>
-        <a id="contact" href={t('socials.contact_me.url')} class="hover:underline">{t('nav.contact')}</a>
-      </li>
-    </ul>
+<footer id="contact" data-section="contact" class="relative scroll-mt-16 bg-coffee-dark px-5 text-white dark:bg-graphite-dark md:px-10">
+  <img src="/contact.webp" alt="" class="absolute inset-0 h-full w-full object-cover object-right dark:opacity-60 dark:grayscale" loading="lazy" decoding="async" />
+  <div class="absolute inset-0 bg-coffee-dark/75 dark:bg-graphite-dark/75 md:bg-transparent dark:md:bg-transparent md:bg-gradient-to-r md:from-coffee-dark md:via-coffee-dark/70 md:to-transparent dark:md:from-graphite-dark dark:md:via-graphite-dark/70 dark:md:to-transparent"></div>
+  <div class="relative mx-auto w-full max-w-6xl py-20">
+    <h2 class="text-4xl font-bold tracking-tight">{t('nav.contact')}</h2>
+    <p class="mt-3 text-lg text-stone-200">{t('meta.name')}. {t('hero.location')}</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      {socials.map((social) => (
+        <SocialPill href={t(social.link)}>
+          <social.icon class="size-5" />
+          {t(social.name)}
+        </SocialPill>
+      ))}
+    </div>
+    <p class="mt-20 text-sm text-stone-300">© {currentYear} {t('meta.name')}</p>
   </div>
 </footer>

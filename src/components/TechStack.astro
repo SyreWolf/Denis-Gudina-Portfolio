@@ -1,0 +1,13 @@
+---
+import { techStack } from "@/utils/Data.astro"
+import { t } from "i18next"
+---
+
+<dl class="grid gap-x-14 gap-y-8 md:grid-cols-2">
+  {techStack.map(({ name, description }) => (
+    <div>
+      <dt class="font-semibold">{t(name)}</dt>
+      <dd class="mt-1 text-stone-600 dark:text-stone-300">{t(description)}</dd>
+    </div>
+  ))}
+</dl>

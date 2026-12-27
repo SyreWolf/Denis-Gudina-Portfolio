@@ -1,0 +1,51 @@
+---
+import type { TechProject } from "@/types/types"
+import { t } from "i18next"
+import LinkButton from "./LinkButton.astro"
+import GitHub from "./icons/GitHub.astro"
+import Link from "./icons/Link.astro"
+
+type Props = TechProject & { featured?: boolean }
+
+const { image, title, description, tags = [], link, github, featured = false } = Astro.props
+---
+
+<article class:list={["grid content-start gap-5", featured && "lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-14"]}>
+  <img
+    class="aspect-[4/3] w-full rounded-lg object-cover"
+    src={image}
+    alt={t(title)}
+    width="1920"
+    height="1440"
+    loading="lazy"
+    decoding="async"
+  />
+  <div>
+    <h3 class:list={["font-semibold", featured ? "text-3xl" : "text-xl lg:text-2xl"]}>{t(title)}</h3>
+    <p class="mt-2 text-stone-600 dark:text-stone-300">{t(description)}</p>
+    <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+      {tags.map((tag) => (
+        <li class="flex items-center gap-1.5">
+          <tag.icon class="size-4" />
+          {t(tag.name)}
+        </li>
+      ))}
+    </ul>
+    {(github || link) && (
+      <div class="mt-3 flex gap-6">
+        {github && (
+          <LinkButton href={github}>
+            <GitHub class="size-5" />
+            {t('projects.actions.code')}
+          </LinkButton>
+        )}
+        {link && (
+          <LinkButton href={link}>
+            <Link class="size-4" />
+            {t('projects.actions.preview')}
+          </LinkButton>
+        )}
+      </div>
+    )}
+  </div>
+</article>

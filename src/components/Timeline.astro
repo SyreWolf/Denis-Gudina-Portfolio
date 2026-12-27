@@ -1,14 +1,16 @@
 ---
-import type { Timeline } from "@/types/types"
+import type { TimelineItem as TimelineItemType } from "@/types/types"
 import TimelineItem from "./TimelineItem.astro"
 
-type Props = Timeline
+type Props = { timeline: TimelineItemType[], titleFirst?: boolean }
 
-const { timeline = [] } = Astro.props
+const { timeline, titleFirst = false } = Astro.props
 ---
 
-<ol class="relative mt-16">
+<ol>
   {timeline.map((item) => (
-    <li><TimelineItem {...item} /></li>
+    <li class="border-t border-stone-300 dark:border-white/15">
+      <TimelineItem {...item} titleFirst={titleFirst} />
+    </li>
   ))}
 </ol>
