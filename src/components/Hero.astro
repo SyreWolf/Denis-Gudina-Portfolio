@@ -14,14 +14,14 @@ const profileImage = "/denis-gudina.webp"
     <p class="mt-6 text-xl font-semibold text-sand lg:text-2xl">{t('hero.role')}</p>
     <p class="mt-5 max-w-xl text-lg text-stone-300">{t('hero.description')}</p>
     <p class="mt-4 text-lg text-stone-300">{t('hero.experience')} {t('hero.location')}</p>
-    <nav class="mt-8 flex flex-wrap gap-3">
+    <div class="mt-8 flex flex-wrap gap-3">
       {socials.map((social) => (
         <SocialPill href={t(social.link)}>
           <social.icon class="size-5" />
           {t(social.name)}
         </SocialPill>
       ))}
-    </nav>
+    </div>
   </div>
   <img
     class="-mb-16 w-64 self-end rounded-lg border-[7px] border-white dark:border-graphite md:w-full"
@@ -29,6 +29,7 @@ const profileImage = "/denis-gudina.webp"
     alt={t('meta.name')}
     width="800"
     height="1059"
+    fetchpriority="high"
     decoding="async"
   />
 </div>

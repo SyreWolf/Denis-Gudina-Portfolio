@@ -12,14 +12,14 @@ const currentYear = new Date().getFullYear()
   <div class="relative mx-auto w-full max-w-6xl py-20">
     <h2 class="text-4xl font-bold tracking-tight">{t('nav.contact')}</h2>
     <p class="mt-3 text-lg text-stone-200">{t('meta.name')}. {t('hero.location')}</p>
-    <nav class="mt-8 flex flex-wrap gap-3">
+    <div class="mt-8 flex flex-wrap gap-3">
       {socials.map((social) => (
         <SocialPill href={t(social.link)}>
           <social.icon class="size-5" />
           {t(social.name)}
         </SocialPill>
       ))}
-    </nav>
+    </div>
     <p class="mt-20 text-sm text-stone-300">© {currentYear} {t('meta.name')}</p>
   </div>
 </footer>

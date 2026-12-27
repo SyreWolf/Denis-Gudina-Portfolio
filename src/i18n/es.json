@@ -49,7 +49,9 @@
     "menu": "Menú",
     "work": "Trabajo actual",
     "ai_enablement": "AI Enablement",
-    "stack": "Tecnologías"
+    "stack": "Tecnologías",
+    "main": "Principal",
+    "language": "Idioma"
   },
   "tech": {
     "next": "Next.js",
@@ -236,5 +238,10 @@
       "name": "Cloud y automatización",
       "items": "Azure Functions, Azure DevOps, CI/CD, Docker, AWS, Google Cloud, Power Automate, Dataverse"
     }
+  },
+  "not_found": {
+    "title": "Esta página no existe",
+    "description": "Puede que el enlace sea antiguo o tenga un error.",
+    "action": "Ir al inicio"
   }
 }

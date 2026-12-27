@@ -1,31 +1,46 @@
 ---
+import "@/styles/global.css"
 import "@fontsource-variable/onest"
-import { HeadHrefLangs } from "astro-i18next/components"
-import { ViewTransitions } from "astro:transitions"
 import i18next, { t } from "i18next"
+import { defaultLocale, locales } from "@/i18n"
 import Footer from "../components/Footer.astro"
 import Header from "../components/Header.astro"
 
+type Props = { title?: string; noindex?: boolean }
+
+const { title = t('meta.title'), noindex = false } = Astro.props
+const locale = locales.find(({ code }) => code === i18next.language) ?? locales[0]
+const absolute = (path: string) => new URL(path, Astro.site).href
 ---
 
 <!doctype html>
-<html lang={i18next.language}>
+<html lang={locale.code}>
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
     <meta name="description" content={t('meta.description')} />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
-    <title>{t('meta.title')}</title>
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={absolute(locale.path)} />
+        {locales.map(({ code, path }) => <link rel="alternate" hreflang={code} href={absolute(path)} />)}
+        <link rel="alternate" hreflang="x-default" href={absolute(locales.find(({ code }) => code === defaultLocale)!.path)} />
+        <meta property="og:url" content={absolute(locale.path)} />
+      </>
+    )}
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={t('meta.title')} />
+    <meta property="og:site_name" content={t('meta.name')} />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={t('meta.description')} />
-    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
-    <HeadHrefLangs />
-    <ViewTransitions />
+    <meta property="og:image" content={absolute('/og.jpg')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline src="/theme.js"></script>
   </head>
   <body class="relative bg-white text-stone-900 dark:bg-graphite dark:text-stone-100">
-    <Header />
+    <Header standalone={noindex} />
     <slot />
     <Footer />
     <style is:global>

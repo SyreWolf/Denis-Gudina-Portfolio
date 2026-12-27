@@ -7,4 +7,8 @@ Los PDF están en `public/cv/`. Para actualizarlos, sustitúyelos con el mismo n
 
 ## Traducciones
 
-La configuración está en `astro-i18next.config.cjs`. Con extensión `.mjs`, Node 20 o posterior no la lee y la web se genera con las claves en lugar de los textos.
+Los textos están en `src/i18n/es.json` y `src/i18n/en.json`. La configuración de i18next está en `src/i18n/index.ts`.
+
+## Seguridad
+
+Las cabeceras están en `netlify.toml`. La política de contenido solo admite archivos de la propia web: si añades un servicio externo (analítica, vídeos, fuentes), hay que permitir su dominio ahí.

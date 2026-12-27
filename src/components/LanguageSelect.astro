@@ -1,0 +1,16 @@
+---
+import { locales } from "@/i18n"
+import i18next, { t } from "i18next"
+---
+
+<select id="language-select" aria-label={t('nav.language')} autocomplete="off" class="cursor-pointer bg-transparent py-2 [&>option]:text-stone-900">
+  {locales.map(({ code, name, path }) => (
+    <option value={path} lang={code} selected={code === i18next.language}>{name}</option>
+  ))}
+</select>
+
+<script>
+  document.getElementById("language-select")?.addEventListener("change", ({ target }) => {
+    location.assign((target as HTMLSelectElement).value)
+  })
+</script>

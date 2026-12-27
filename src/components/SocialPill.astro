@@ -1,7 +1,15 @@
+---
+type Props = { href: string }
+
+const { href } = Astro.props
+const external = href.startsWith("http")
+---
+
 <a
-  {...Astro.props}
-  target="_blank"
-  rel="noopener noreferrer"
+  href={href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
+  download={href.endsWith(".pdf")}
   class="inline-flex min-h-12 items-center gap-2 rounded-md border border-sand px-5 font-semibold text-white transition first:bg-sand first:text-coffee-dark hover:border-white hover:bg-white hover:text-coffee-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 >
   <slot />

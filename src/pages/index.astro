@@ -1,11 +1,12 @@
 ---
+import "@/i18n";
 import Hero from "@/components/Hero.astro";
 import SectionContainer from "@/components/SectionContainer.astro";
 import Layout from "@/layouts/Layout.astro";
 import { pageSections } from "@/utils/Data.astro";
-import { changeLanguage, t } from "i18next";
+import i18next, { t } from "i18next";
 
-changeLanguage("es")
+i18next.changeLanguage("es")
 ---
 
 <Layout>

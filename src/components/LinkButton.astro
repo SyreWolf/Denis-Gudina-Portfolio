@@ -1,7 +1,14 @@
+---
+type Props = { href: string }
+
+const { href } = Astro.props
+const external = href.startsWith("http")
+---
+
 <a
-  {...Astro.props}
-  target="_blank"
-  rel="noopener noreferrer"
+  href={href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
   class="inline-flex min-h-11 items-center gap-2 font-semibold text-coffee underline decoration-coffee/40 underline-offset-4 transition hover:decoration-current dark:text-sand dark:decoration-sand/40"
 >
   <slot />
